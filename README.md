@@ -87,6 +87,10 @@ Entre em **Acesso da equipe** com o Super Admin. Em **Cadastro → Configuraçõ
 
 Tutoriais por função estão no [índice da documentação](docs/README.md). O [registro do processo e das justificativas](docs/ux-personas-e-fluxo.md) explica as decisões do projeto.
 
+## Estrutura do projeto
+
+O código está organizado por responsabilidade: `frontend/` contém a interface; `backend/` contém a API; `backend/controllers/` coordena requisições HTTP; `backend/services/` concentra regras de negócio; `backend/repositories/` concentra a integração com Supabase/PostgreSQL; `supabase/` contém migrations e operações do banco; `tests/` reúne verificações automatizadas. Consulte a [visão da arquitetura](docs/arquitetura-backend.md).
+
 ## Tecnologias
 
 | Tecnologia | Uso |
@@ -130,4 +134,4 @@ Os testes SQL não devem ser executados no Supabase remoto. Código, migrations 
 | Protótipo do paciente | [Abrir protótipo](https://www.figma.com/design/xnlPTPfmS2bqv6VDbI4rAo/Trabalho-Hospital?node-id=5-5701&t=WUW9f47NYsELTpJv-1) |
 | Protótipo do gestor | [Abrir protótipo](https://www.figma.com/design/xnlPTPfmS2bqv6VDbI4rAo/Trabalho-Hospital?node-id=16-2&t=WUW9f47NYsELTpJv-1) |
 
-O link do quadro Kanban não consta no PDF e será incluído quando o endereço for informado.
+O [quadro Kanban da equipe (PDF)](Quadro-Kanban-FHDOD.pdf) está versionado no projeto e pode ser aberto pelo [repositório público](https://github.com/adam-diens/Trabalho-hospital-TC/blob/main/Quadro-Kanban-FHDOD.pdf). Para preparar a apresentação técnica, consulte o [roteiro de defesa](docs/roteiro-de-defesa.md).

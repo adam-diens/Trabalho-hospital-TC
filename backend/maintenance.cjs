@@ -1,4 +1,4 @@
-const { createSupabase } = require('./supabase.cjs');
+const { createSupabase } = require('./repositories/supabase-repository.cjs');
 async function runMaintenance(config, task = 'tudo', fetchImpl = fetch) {
   if (!['tv', 'expurgar', 'tudo'].includes(task))
     throw new Error('Tarefa inválida. Use tv, expurgar ou tudo.');

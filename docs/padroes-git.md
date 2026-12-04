@@ -4,7 +4,7 @@
 - **Commits:** Conventional Commits em português quando couber: `feat: adiciona avaliação por rostinhos`, `fix: corrige filtro de setor`, `docs: documenta modelo de dados`.
 - **PR/revisão:** descrição do problema, escopo, evidência visual, passos manuais de validação, impacto em dados/segurança; uma revisão por outro integrante antes de merge; nunca subir `.env` ou dados reais.
 - **Organização:** `.gitignore`, README com setup e lista explícita do que falta; mudanças de esquema por migração revisável; tags para entregas.
-- **Kanban sugerido:** Backlog → Pronto → Em andamento → Revisão → Validado. Cartões com critérios de aceite e responsável. Quadro remoto ainda não criado/link não fornecido.
+- **Kanban:** [Quadro de tarefas da equipe (PDF)](../Quadro-Kanban-FHDOD.pdf), também disponível no [repositório público](https://github.com/adam-diens/Trabalho-hospital-TC/blob/main/Quadro-Kanban-FHDOD.pdf).
 - **Contribuição individual:** combinar divisão de tarefas, mas revisar e contribuir em frontend, modelagem e documentação conjuntamente. O histórico Git registra as contribuições e revisões realizadas.
 
 ## Arquivos versionados e locais
@@ -16,4 +16,4 @@
 - `.gitattributes` normaliza arquivos de texto com finais LF, preservando binários e CRLF para `.cmd`/`.bat`. `.editorconfig` orienta os editores a salvar texto em UTF-8 com a mesma convenção.
 - Antes de integrar alterações no banco, executar `npm run test:db`; para alterações no site/API atual, executar `npm test`. Registrar limitações quando algum ambiente necessário não estiver disponível.
 
-O link do quadro Kanban continua pendente. O histórico de commits e revisões deve ser consultado diretamente no Git, sem inferir contribuição individual a partir desta documentação.
+O histórico de commits e revisões deve ser consultado diretamente no Git, sem inferir contribuição individual a partir desta documentação.

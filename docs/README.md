@@ -20,6 +20,7 @@ Comece pelo [README principal](../README.md) para instalar e executar a aplicaç
 
 ## Processo e entrega
 
+- [Roteiro de defesa tecnica](roteiro-de-defesa.md).
 - [Processo, justificativas e experiência de uso](ux-personas-e-fluxo.md).
 - [Requisitos e critérios de aceite](requisitos.md).
 - [Como executar os testes e resultados registrados](plano-e-relatorio-de-testes.md).

@@ -4,10 +4,13 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const sources = ['app.js'];
+const sources = ['frontend/app.js'];
 for (const folder of [
-  'assets/js',
+  'frontend/assets/js',
   'backend',
+  'backend/controllers',
+  'backend/services',
+  'backend/repositories',
   'scripts',
   'tests/backend',
   'tests/database',
@@ -24,11 +27,11 @@ assert.deepEqual(
   'OpenAPI desatualizado: executar npm run api:spec e versionar o resultado.',
 );
 for (const file of [
-  'index.html',
-  'app.js',
-  'styles.css',
-  'tablet.css',
-  ...sources.filter((f) => f.startsWith('assets/')),
+  'frontend/index.html',
+  'frontend/app.js',
+  'frontend/styles.css',
+  'frontend/tablet.css',
+  ...sources.filter((f) => f.startsWith('frontend/assets/')),
 ]) {
   const content = fs.readFileSync(path.join(root, file), 'utf8');
   assert.ok(!/sb_secret_[a-zA-Z0-9_-]{20,}/.test(content), 'Segredo em arquivo público: ' + file);

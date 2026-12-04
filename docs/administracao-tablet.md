@@ -11,13 +11,15 @@ Tablet inicia na pesquisa rápida e celular na completa; o participante pode tro
 
 ## TV Wall
 
+Se o banco ja estiver instalado, aplique a migration pendente `supabase/migrations/202612030001_tv_por_setor.sql` no SQL Editor do Supabase antes de publicar os indicadores. Em uma instalacao limpa, `npm.cmd run db:bundle` ja inclui a migration.
+
 Abra **TV Wall** no navegador da tela. A página consulta o resultado publicado a cada minuto. Para publicar automaticamente, mantenha o worker em execução:
 
 ```powershell
 npm.cmd run jobs
 ```
 
-O worker tenta publicar ao iniciar e a cada 15 minutos. A publicação considera os últimos 30 dias, somando os setores, e exige ao menos cinco respostas na mesma escala da pergunta geral. Rostinhos e notas numéricas são grupos separados. Depois da primeira publicação, são necessárias cinco novas respostas na escala e intervalo mínimo de 15 minutos. Publicações com mais de 24 horas deixam de aparecer.
+O worker tenta publicar ao iniciar e a cada 15 minutos. A publicacao considera os ultimos 30 dias e divide cada escala por setor. Um grupo so aparece com pelo menos cinco respostas; depois da primeira publicacao, sao necessarias cinco novas respostas na mesma combinacao de setor e escala, com intervalo minimo de 15 minutos. Publicacoes com mais de 24 horas deixam de aparecer.
 
 Para tentar uma publicação manual:
 
@@ -25,7 +27,7 @@ Para tentar uma publicação manual:
 npm.cmd run jobs:once -- tv
 ```
 
-`{"tv":0}` significa que nenhum grupo novo foi publicado; `{"tv":1}` indica uma escala publicada. A TV não exibe comentários, contatos ou avaliações individuais. Na hospedagem, o serviço de worker substitui o terminal local.
+`{"tv":0}` significa que nenhum grupo novo foi publicado; valores maiores indicam quantos grupos por setor e escala foram publicados. A TV nao exibe comentarios, contatos ou avaliacoes individuais. Em ambiente local sem publicacoes, aparecem dados ficticios identificados como demonstracao; esses dados nao sao gravados no banco e nunca aparecem em producao. Na hospedagem, o servico de worker substitui o terminal local.
 
 ## Quando não aparece nada
 

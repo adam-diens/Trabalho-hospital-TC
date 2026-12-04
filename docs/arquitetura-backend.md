@@ -2,15 +2,19 @@
 
 ## Organização
 
-O frontend em `assets/js/` chama a API `/api/v2` no mesmo domínio. O servidor usa Supabase Auth para identificar o usuário e RPCs `ep_*` para acessar o PostgreSQL. O [OpenAPI](../backend/openapi.yaml), servido em `/api/openapi.json`, é a referência de rotas, campos e perfis.
+O frontend isolado em `frontend/` chama a API `/api/v2` no mesmo domínio. O servidor usa Supabase Auth para identificar o usuário e RPCs `ep_*` para acessar o PostgreSQL. O [OpenAPI](../backend/openapi.yaml), servido em `/api/openapi.json`, é a referência de rotas, campos e perfis.
 
+
+A organização separa adaptador HTTP, regras de negócio em `backend/services/` e acesso a dados em `backend/repositories/`. `backend/routes.cjs` declara contratos e permissões; `backend/validation.cjs` verifica os formatos de entrada.
 | Arquivo | Responsabilidade |
 |---|---|
 | `backend/server.cjs` | Iniciar e encerrar o servidor |
-| `backend/app.cjs` | HTTP, autenticação, CSV, QR Codes e SSE |
-| `backend/routes.cjs` | Rotas, schemas e perfis autorizados |
+| `backend/app.cjs` | Ponto de entrada compatível para criar a API |
+| `backend/controllers/http-controller.cjs` | Controller HTTP e coordenação das requisições |
+| `backend/routes.cjs` | Contratos das rotas, schemas e perfis autorizados |
+| `backend/services/request-policy.cjs` | Regras de negócio entre campos da requisição |
 | `backend/validation.cjs` | Tipos, datas, limites e campos permitidos |
-| `backend/supabase.cjs` | Auth/RPC, timeout e tradução de erros |
+| `backend/repositories/supabase-repository.cjs` | Auth/RPC, timeout e tradução de erros |
 | `backend/security.cjs` | Origens, proxy, HMAC e limites HTTP |
 | `backend/config.cjs` | Configuração do ambiente |
 | `backend/maintenance.cjs`, `backend/worker.cjs` | Publicação da TV e expurgo de contatos |

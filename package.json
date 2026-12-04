@@ -17,7 +17,7 @@
     "jobs:once": "node backend/worker.cjs",
     "jobs": "node backend/worker.cjs --watch",
     "check": "node scripts/check.cjs",
-    "format": "prettier --write app.js \"assets/js/**/*.js\" \"backend/**/*.{cjs,js}\" \"scripts/**/*.cjs\" \"tests/**/*.cjs\" styles.css tablet.css index.html docs/api.html render.yaml package.json .prettierrc.json",
+    "format": "prettier --write frontend/app.js \"frontend/assets/js/**/*.js\" \"backend/**/*.{cjs,js}\" \"scripts/**/*.cjs\" \"tests/**/*.cjs\" frontend/styles.css frontend/tablet.css frontend/index.html docs/api.html render.yaml package.json .prettierrc.json",
     "deploy:check": "node scripts/check-deploy.cjs"
   },
   "dependencies": {
